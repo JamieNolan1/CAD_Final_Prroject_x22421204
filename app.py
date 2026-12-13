@@ -114,14 +114,14 @@ def update_entry(entry_id):
     return jsonify(entry.to_dict())
 
 
-@app.route("/api/entries/<int:entry_id>", methods=["DELETE"])
-def delete_entry(entry_id):
+@app.route("/entries/<int:entry_id>/finish", methods=["POST"])
+def finish_entry(entry_id):
     entry = db.session.get(Entry, entry_id)
     if not entry:
-        return jsonify({"error": "not found"}), 404
+        return "Not found", 404
     db.session.delete(entry)
     db.session.commit()
-    return "", 204
+    return redirect(url_for("entries"))
 
 
 with app.app_context():

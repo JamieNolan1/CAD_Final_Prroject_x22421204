@@ -27,28 +27,37 @@
               </h5>
               <p class="card-text">{{ entry.progress_text }}</p>
               <small class="text-muted">{{ entry.created_at.strftime('%Y-%m-%d') }}</small>
+
+              <div class="mt-3">
+                <form method="POST"
+                      action="{{ url_for('finish_entry', entry_id=entry.id) }}"
+                      class="d-inline"
+                      onsubmit="return confirm('is this task finished?');">
+                  <button type="submit" class="btn btn-sm btn-outline-success">Finish</button>
+                </form>
+              </div>
             </div>
           </div>
         </div>
       {% endfor %}
     </div>
   {% else %}
-    <p class="text-muted">No entries yet. Add your first one below.</p>
+    <p class="text-muted">No entries yet.</p>
   {% endif %}
 
   <!-- Create form -->
   <h2 class="h4 mt-5">Add a New Entry</h2>
   <form method="POST" action="{{ url_for('create_entry_form') }}" class="mt-3">
     <div class="mb-3">
-      <label for="game_name" class="form-label">Game</label>
+      <label for="game_name" class="form-label">Game-name</label>
       <input type="text" class="form-control" id="game_name" name="game_name" required>
     </div>
     <div class="mb-3">
-      <label for="progress_text" class="form-label">What were you doing?</label>
+      <label for="progress_text" class="form-label">What task are you working on?</label>
       <textarea class="form-control" id="progress_text" name="progress_text" rows="4" required></textarea>
     </div>
     <div class="mb-3">
-      <label for="priority" class="form-label">Priority (1 = low, 5 = high)</label>
+      <label for="priority" class="form-label">on a scale of 1-5, how important is it to resume this task when you return</label>
       <input type="number" class="form-control" id="priority" name="priority" min="1" max="5" value="3" required>
     </div>
     <button type="submit" class="btn btn-primary">Save Entry</button>
