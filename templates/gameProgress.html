@@ -1,23 +1,56 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Game Progress Tracker</title>
-        <h1>Progress Tracker Page</h1>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-         <div class = "netnav">
-            <h1>Links</h1>
-                <a href ="Index.html"> HomePage</a>
-                <a href ="signUp.html"> Create Account</a>
-                <a href ="login.html">Login</a>
-                
+{% extends 'base.html' %}
+
+{% block title %}My Entries{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4">My Game Progress</h1>
+
+  {% if errors %}
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <!-- Existing entries -->
+  <h2 class="h4 mt-4">Existing Entries</h2>
+  {% if entries %}
+    <div class="row g-3">
+      {% for entry in entries %}
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">
+                {{ entry.game_name }}
+                <span class="badge bg-primary">Priority {{ entry.priority }}</span>
+              </h5>
+              <p class="card-text">{{ entry.progress_text }}</p>
+              <small class="text-muted">{{ entry.created_at.strftime('%Y-%m-%d') }}</small>
+            </div>
+          </div>
         </div>
-        <h2> Welcome to the Game Progress Tracker Website</h2>
-        <p> This Website is designed to help ypu remember what ypu were up to the last time you played a certain videogame</p>
-        <p> The aim is to allow you to add/view/edit/delete notes for your favourite games</p>
-        <p>This will help you get right back to what you were doing the last time you played!</p>
-        <p>Please Sign in to your account, or create a new account if you have not already made one</p>
-    </body>
-</html>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No entries yet. Add your first one below.</p>
+  {% endif %}
+
+  <!-- Create form -->
+  <h2 class="h4 mt-5">Add a New Entry</h2>
+  <form method="POST" action="{{ url_for('create_entry_form') }}" class="mt-3">
+    <div class="mb-3">
+      <label for="game_name" class="form-label">Game</label>
+      <input type="text" class="form-control" id="game_name" name="game_name" required>
+    </div>
+    <div class="mb-3">
+      <label for="progress_text" class="form-label">What were you doing?</label>
+      <textarea class="form-control" id="progress_text" name="progress_text" rows="4" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="priority" class="form-label">Priority (1 = low, 5 = high)</label>
+      <input type="number" class="form-control" id="priority" name="priority" min="1" max="5" value="3" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Entry</button>
+  </form>
+{% endblock %}

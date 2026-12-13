@@ -1,22 +1,11 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Game Progress Tracker</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        
-    </head>
-    <body>
-        <div class = "netnav">
-            <h1>Links</h1>
-                <a href ="signUp.html"> Create Account</a>
-                <a href ="login.html">Login</a>
-                
-        </div>
-        <h2> Welcome to the Game Progress Tracker Website</h2>
-        <p> This Website is designed to help you remember what you were up to the last time you played a certain videogame</p>
-        <p> The aim is to allow you to add/view/edit/delete notes for your favourite games</p>
-        <p>This will help you get right back to what you were doing the last time you played!</p>
-        <p>Please Sign in to your account, or create a new account if you have not already made one</p>
-    </body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h2 class="mb-3">Welcome to the Game Progress Tracker</h2>
+  <p>This website is designed to help you remember what you were up to the last time you played a certain videogame.</p>
+  <p>The aim is to allow you to add/view/edit/delete notes for your favourite games.</p>
+  <p>This will help you get right back to what you were doing the last time you played!</p>
+  <p>Please sign in to your account, or create a new account if you have not already made one.</p>
+{% endblock %}
