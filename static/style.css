@@ -1,0 +1,17 @@
+body{
+    background-color: #f8f9fa;
+}
+
+.card{
+    border-left: 5px solid #007bff;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover{
+    border-color: #0056b3;
+    transform: translateY(-5px);
+}
+
+.navbar-brand{
+    font-weight: 600;
+}
