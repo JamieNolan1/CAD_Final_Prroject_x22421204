@@ -1,3 +1,5 @@
+<!--page for displaying and managing game progress entries-->
+
 {% extends 'base.html' %}
 
 {% block title %}My Entries{% endblock %}
@@ -29,11 +31,13 @@
               <small class="text-muted">{{ entry.created_at.strftime('%Y-%m-%d') }}</small>
 
               <div class="mt-3">
+                <a href="{{ url_for('get_entry', entry_id=entry.id) }}#entry-form"
+                class="btn btn-sm btn-outline-primary">Edit Progress</a>
                 <form method="POST"
                       action="{{ url_for('finish_entry', entry_id=entry.id) }}"
                       class="d-inline"
                       onsubmit="return confirm('is this task finished?');">
-                  <button type="submit" class="btn btn-sm btn-outline-success">Finish</button>
+                  <button type="submit" class="btn btn-sm btn-outline-success">Finish and remove task</button>
                 </form>
               </div>
             </div>
@@ -45,21 +49,32 @@
     <p class="text-muted">No entries yet.</p>
   {% endif %}
 
-  <!-- Create form -->
-  <h2 class="h4 mt-5">Add a New Entry</h2>
-  <form method="POST" action="{{ url_for('create_entry_form') }}" class="mt-3">
+  
+    <!-- Create / Edit form -->
+  <h2 class="h4 mt-5">{% if editing %}Edit Entry{% else %}Add a New Entry{% endif %}</h2>
+  <form method="POST" id="edit-form"
+        action="{% if editing %}{{ url_for('get_entry', entry_id=editing.id) }}{% else %}{{ url_for('create_entry_form') }}{% endif %}"
+        class="mt-3">
     <div class="mb-3">
       <label for="game_name" class="form-label">Game-name</label>
-      <input type="text" class="form-control" id="game_name" name="game_name" required>
+      <input type="text" class="form-control" id="game_name" name="game_name"
+             value="{{ editing.game_name if editing else '' }}" required>
     </div>
     <div class="mb-3">
       <label for="progress_text" class="form-label">What task are you working on?</label>
-      <textarea class="form-control" id="progress_text" name="progress_text" rows="4" required></textarea>
+      <textarea class="form-control" id="progress_text" name="progress_text" rows="4"
+                required>{{ editing.progress_text if editing else '' }}</textarea>
     </div>
     <div class="mb-3">
-      <label for="priority" class="form-label">on a scale of 1-5, how important is it to resume this task when you return</label>
-      <input type="number" class="form-control" id="priority" name="priority" min="1" max="5" value="3" required>
+      <label for="priority" class="form-label">On a scale of 1-5, how important is it to resume this task when you return?</label>
+      <input type="number" class="form-control" id="priority" name="priority"
+             min="1" max="5" value="{{ editing.priority if editing else 3 }}" required>
     </div>
-    <button type="submit" class="btn btn-primary">Save Entry</button>
+    <button type="submit" class="btn btn-primary">
+      {% if editing %}Save Changes{% else %}Save Entry{% endif %}
+    </button>
+    {% if editing %}
+      <a href="{{ url_for('entries') }}" class="btn btn-outline-secondary">Cancel</a>
+    {% endif %}
   </form>
 {% endblock %}

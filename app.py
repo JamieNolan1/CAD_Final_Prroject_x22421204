@@ -1,3 +1,4 @@
+#--- backend for Game Progress Tracker ---
 import os
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, jsonify
@@ -123,7 +124,26 @@ def finish_entry(entry_id):
     db.session.commit()
     return redirect(url_for("entries"))
 
+@app.route("/entries/<int:entry_id>", methods=["GET", "POST"])
+def get_entry(entry_id):
+    entry = db.session.get(Entry, entry_id)
+    if not entry:
+        return "Not found", 404
 
+    if request.method == "POST":
+        errors = validate_entry(request.form)
+        if errors:
+            all_entries = Entry.query.order_by(Entry.priority.asc()).all()
+            return render_template("gameprogress.html", entries=all_entries, editing=entry, errors=errors), 400
+
+        entry.game_name = request.form["game_name"].strip()
+        entry.progress_text = request.form["progress_text"].strip()
+        entry.priority = int(request.form["priority"])
+        db.session.commit()
+        return redirect(url_for("entries"))
+
+    all_entries = Entry.query.order_by(Entry.priority.asc()).all()
+    return render_template("gameprogress.html", entries=all_entries, editing=entry)
 with app.app_context():
     db.create_all()
 
