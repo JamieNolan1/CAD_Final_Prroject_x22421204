@@ -6,8 +6,15 @@
     <div class="ms-auto">
       <a class ="btn btn-outline-light btn-sm me-2" href="{{ url_for('home') }}">Home</a>
       <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('entries') }}">My Entries</a>
-      <a class="btn btn-outline-light btn-sm me-2" href="#">Sign Up</a>
-      <a class="btn btn-outline-light btn-sm" href="#">Login</a>
+
+      <!-- show logout button if user is logged in, otherise show login/signup-->
+       {% if current_user %}
+       <span class ="navbar-text me-2">Logged in as {{ current_user.email }}</span>
+       <a class="btn btn-outline-light btn-sm" href="{{ url_for('logout') }}">Logout</a>
+       {% else %} 
+      <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('signup') }}">Sign Up</a>
+      <a class="btn btn-outline-light btn-sm" href="{{ url_for('login') }}">Login</a>
+      {% endif %}
     </div>
   </div>
 </nav>

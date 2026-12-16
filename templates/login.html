@@ -1,20 +1,24 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Game Progress Tracker</title>
-        <h1>Login Page</h1>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-         <div class = "netnav">
-            <h1>Links</h1>
-                <a href ="Index.html"> HomePage</a>
-                <a href ="signUp.html"> Create Account</a>
-                <a href ="login.html">Login</a>
-                
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h1 class ="mb-4">Login</h1>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}" class="mt-3" style ="max-width: 480px;">
+        <div class ="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
         </div>
-        <h2> Welcome to the Login Page</h2>
-        <p> Please Login to your account to continue </p>
-    </body>
-</html>
+        <div class ="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <a href="{{ url_for('signup') }}" class="btn btn-link">Sign Up</a>
+    </form>
+{% endblock %}
